@@ -61,7 +61,7 @@ def SR(P,O,K,s,q,d,a,b,y):
  if not L:return y-X
  c=L[0][2]
  if d<1 and not c:return EV(P,O,K,s)
- z=(P,O,K,s,q>20 and q);e=TT.get(z);h=0
+ z=(P,O,K,s,q);e=TT.get(z);h=0
  if e:
   g,f,v,h=e
   if g>=d and(f==0 or f==1 and v>=b or f==2 and v<=a):return v
@@ -121,7 +121,7 @@ while 1:
    if ch in'wW':w|=x
    if ch in'BW':k|=x
   s=sd>'b';P,O=(w,b)if s else(b,w)
-  l=max(4000,min(120000,(1100000*n-T)//12))
-  if g['clock_left_ms']<60000:l=2000
+  l=max(4000,min(120000,(10**6*n-T)//12))
+  if g['clock_left_ms']<30000:l=2000
   v=TH(P,O,k,s,int(q),l);T+=N
-  g=Q('/move',{'game':g['game'],'move':v})or Q('/move',{'game':Z,'move':g['legal_moves'][0]})
+  g=Q('/move',{'game':Z,'move':v})or Q('/game',{})
