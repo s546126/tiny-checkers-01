@@ -121,7 +121,7 @@ while 1:
    if ch in'wW':w|=x
    if ch in'BW':k|=x
   s=sd>'b';P,O=(w,b)if s else(b,w)
-  l=max(4000,min(120000,(10**6*n-T)//12))
+  l=max(4000,min(40000,(10**6*n-T)//12))
   if g['clock_left_ms']<30000:l=2000
   v=TH(P,O,k,s,int(q),l);T+=N
   g=Q('/move',{'game':Z,'move':v})or Q('/game',{})
